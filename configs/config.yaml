@@ -1,0 +1,41 @@
+seed: 42
+
+dataset:
+  source: huggingface
+  dataset_id: AijazAli7/humaid-ner
+  data_dir: data/raw
+  text_column: text
+  label_column: humanitarian_category
+
+features:
+  ngram_range: [1, 2]
+  min_df: 2
+  max_df: 0.95
+
+models:
+  logistic_regression:
+    max_iter: 2000
+    class_weight: balanced
+  linear_svc:
+    class_weight: balanced
+
+training:
+  candidates:
+    - logistic_regression
+    - linear_svc
+
+transformer:
+  model_name: roberta-base
+  max_length: 128
+  batch_size: 8
+  epochs: 4
+  learning_rate: 0.00002
+  weight_decay: 0.01
+  warmup_ratio: 0.1
+  logging_steps: 100
+
+artifacts:
+  model_path: models/best_emergency_baseline.joblib
+  transformer_model_dir: models/roberta_emergency
+  validation_report: reports/validation_results.json
+  evaluation_dir: reports

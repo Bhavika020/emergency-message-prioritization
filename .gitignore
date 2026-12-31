@@ -1,0 +1,43 @@
+# Python
+__pycache__/
+*.py[cod]
+*.so
+*.egg-info/
+.pytest_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+build/
+dist/
+
+# Virtual environments and local settings
+.venv/
+venv/
+env/
+.env
+.env.*
+!.env.example
+
+# Notebook state
+.ipynb_checkpoints/
+
+# Data and generated artifacts
+/data/*
+!/data/.gitkeep
+!/data/README.md
+/models/*
+!/models/.gitkeep
+/reports/*.json
+/reports/*.csv
+/reports/*.log
+/reports/figures/*
+!/reports/figures/.gitkeep
+*.joblib
+*.pkl
+*.safetensors
+checkpoints/
+
+# Logs and temporary files
+logs/
+*.log
+*.tmp

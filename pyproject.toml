@@ -1,0 +1,39 @@
+[build-system]
+requires = ["setuptools"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "emergency-message-prioritization"
+version = "0.1.0"
+description = "A reproducible TF-IDF and optional RoBERTa emergency-message classification project."
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = [
+    "datasets",
+    "joblib",
+    "matplotlib",
+    "numpy",
+    "pandas",
+    "PyYAML",
+    "scikit-learn",
+]
+
+[project.optional-dependencies]
+dev = ["pytest", "ruff"]
+transformer = ["accelerate", "torch", "transformers"]
+
+[project.scripts]
+emergency-train = "emergency_prioritizer.train:main"
+emergency-evaluate = "emergency_prioritizer.evaluate:main"
+emergency-predict = "emergency_prioritizer.predict:main"
+emergency-train-transformer = "emergency_prioritizer.transformer:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+
+[tool.ruff]
+target-version = "py310"
+line-length = 100
